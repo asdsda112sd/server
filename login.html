@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; margin-top: 50px; }
+        form { border: 1px solid #ccc; padding: 20px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; }
+        input { padding: 8px; }
+        button { cursor: pointer; background: #007bff; color: white; border: none; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <form id="loginForm">
+        <h3>Вход в систему</h3>
+        <input type="text" id="username" placeholder="Имя пользователя" required>
+        <input type="password" id="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+        <p id="response"></p>
+    </form>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('http://192.168.0.100:8000/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+                document.getElementById('response').innerText = "Ответ сервера: " + JSON.stringify(result);
+            } catch (error) {
+                document.getElementById('response').innerText = "Ошибка: " + error;
+            }
+        });
+    </script>
+</body>
+</html>
